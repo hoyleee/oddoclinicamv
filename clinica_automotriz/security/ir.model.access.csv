@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_automotive_diagnosis,access.automotive.diagnosis,model_automotive_diagnosis,base.group_user,1,1,1,1
+access_automotive_diagnosis_line,access.automotive.diagnosis.line,model_automotive_diagnosis_line,base.group_user,1,1,1,1
+access_automotive_system,access.automotive.system,model_automotive_system,base.group_user,1,1,1,1
+access_automotive_status,access.automotive.status,model_automotive_status,base.group_user,1,1,1,1

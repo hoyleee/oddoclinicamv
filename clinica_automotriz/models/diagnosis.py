@@ -110,7 +110,39 @@ class AutomotiveDiagnosis(models.Model):
     def action_draft(self):
         for rec in self:
             rec.state = 'draft'
-    
+    def generar_cotizacion(self):
+        self.ensure_one()
+        order_lines = []
+        for line in self.line_ids:
+            name_parts = []
+            if line.system_id:
+                name_parts.append(line.system_id.name)
+            if line.status_id:
+                name_parts.append(line.status_id.name)
+            if line.notes:
+                name_parts.append(line.notes)
+            order_lines.append((0, 0, {
+                'name': " - ".join(name_parts) or 'Servicio de diagnóstico',
+                'display_type':'line_section'
+            }))
+        if(self.conclusion):
+            order_lines.append((0, 0, {
+                'name': "Conclusión: " + self.conclusion,
+                'display_type':'line_note'
+            }))
+        sale_order = self.env['sale.order'].create({
+                'partner_id': self.partner_id.id,
+                'origin': self.name,       
+                'order_line': order_lines,         
+            })
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Cotización de Venta',
+            'res_model': 'sale.order',
+            'res_id': sale_order.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
     def action_done(self):
         for rec in self:
             rec.state = 'done'

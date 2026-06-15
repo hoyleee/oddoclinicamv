@@ -15,4 +15,12 @@
             <field name="color_widget">danger</field>
         </record>
     </data>
+    <record id="seq_automotive_diagnosis" model="ir.sequence">
+        <field name="name">Automotive Diagnosis</field>
+        <field name="code">automotive.diagnosis</field>
+        <field name="prefix">DIAG-</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+        <field name="number_next">1</field>
+    </record>
 </odoo>

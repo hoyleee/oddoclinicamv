@@ -40,6 +40,7 @@ class Partner(models.Model):
         return res
 
     def simple_data_query(self, document_type, document_number):
+        self.ensure_one()
         partner_record = self.search([('vat', '=', document_number)])
         
         if partner_record.exists():
@@ -112,15 +113,20 @@ class Partner(models.Model):
     def _onchange_vat(self):
         if self.vat:
             self.doc_number = self.vat
+            if not self.name:
+                self.name = self.vat
 
     @api.onchange("doc_number")
     def _onchange_doc_number(self):
         if self.doc_number:
             self.vat = self.doc_number
+            if not self.name:
+                self.name = self.doc_number
 
-    @api.onchange("doc_number", "vat", "l10n_latam_identification_type_id")
+    #@api.onchange("doc_number", "vat", "l10n_latam_identification_type_id")
     @api.depends("l10n_latam_identification_type_id", "doc_number", "vat")
     def _doc_number_change(self):
+        
         if not self.auto_search:
             return
 
@@ -188,7 +194,7 @@ class Partner(models.Model):
         if not fetch_function:
             raise UserError(_("Invalid search type specified"))
 
-        for _ in range(3):
+        for x in range(1):
             vals = fetch_function(token, vat)
             if not vals.get("error"):
                 return vals

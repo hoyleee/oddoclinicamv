@@ -74,14 +74,22 @@ def fetch_dni_from_apimigo(token, dni):
 
 def fetch_dni_from_jsonpe(token, dni):
     try:
-        endpoint = f"https://api.json-pe.com/dni/{dni}?apikey={token}"
-        response = requests.get(endpoint)
+        endpoint = "https://api.json.pe/api/dni"
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        }
+        request_data = {
+            'dni': dni
+        }
+        response = requests.post(endpoint, json=request_data, headers=headers)
+
 
         if response.status_code != 200:
             return {'error': True, 'message': 'Error retrieving DNI data'}
 
-        data = response.json().get('body', {})
-        full_name = f"{data.get('apePaterno', '')} {data.get('apeMaterno', '')}, {data.get('preNombres', '')}".strip()
+        data = response.json().get('data', {})
+        full_name = data.get('nombre_completo', "")
 
         return full_name
 
@@ -169,28 +177,36 @@ def fetch_ruc_from_apimigo(token, ruc):
 
 def fetch_ruc_from_jsonpe(token, ruc):
     try:
-        endpoint = f"https://api.json-pe.com/ruc/{ruc}?apikey={token}"
-        response = requests.get(endpoint)
+        endpoint = "https://api.json.pe/api/ruc"
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        }
+        request_data = {
+            'ruc': ruc
+        }
+        response = requests.post(endpoint, json=request_data, headers=headers)
 
         if response.status_code != 200:
-            return {'error': True, 'message': 'Error retrieving RUC data'}
+            return {'error': True, 'message': 'Error retrieving RUC data'+token+' ' + ruc}
 
-        data = response.json().get('body', {})
-        taxpayer_data = data.get('datosContribuyente', {})
+        data = response.json().get('data', {})
+         
 
         return {
+            'message': 'ok',
             'error': False,
             'message': 'ok',
-            'ruc': data.get('numeroRUC', ruc),
-            'company_name': taxpayer_data.get('desRazonSocial', ''),
-            'trade_name': taxpayer_data.get('desNomApe', ''),
-            'address': taxpayer_data.get('desDireccion', ''),
-            'condition': taxpayer_data.get('codDomHabido', ''),
-            'status': taxpayer_data.get('codEstado', ''),
-            'ubigeo': taxpayer_data.get('ubigeo', {}).get('codUbigeo', ''),
-            'distrito': taxpayer_data.get('ubigeo', {}).get('desDistrito', ''),
-            'provincia': taxpayer_data.get('ubigeo', {}).get('desProvincia', ''),
-            'departamento': taxpayer_data.get('ubigeo', {}).get('desDepartamento', '')
+            'ruc': data.get('ruc', ruc),
+            'company_name': data.get('nombre_o_razon_social', ''),
+            'trade_name': data.get('desNomApe', ''),
+            'address': data.get('direccion', ''),
+            'condition': data.get('condicion', ''),
+            'status': data.get('estado', ''),
+            'ubigeo': data.get('ubigeo_sunat',''),
+            'distrito': data.get('distrito',''),
+            'provincia': data.get('provincia',''),
+            'departamento': data.get('departamento','')
         }
 
     except Exception as e:

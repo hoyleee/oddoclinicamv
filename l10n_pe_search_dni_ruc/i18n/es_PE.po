@@ -107,6 +107,15 @@ msgid "Good Contributor"
 msgstr "Buen Contribuyente"
 
 #. module: l10n_pe_search_dni_ruc
+#. odoo-python
+#: code:addons/l10n_pe_search_dni_ruc/models/res_partner.py:0
+#: model:ir.model.fields,field_description:l10n_pe_search_dni_ruc.field_res_partner__is_retention_agent
+#: model:ir.model.fields,field_description:l10n_pe_search_dni_ruc.field_res_users__is_retention_agent
+#, python-format
+msgid "Is Retention Agent"
+msgstr "Es agente de retención"
+
+#. module: l10n_pe_search_dni_ruc
 #: model:ir.model.fields,field_description:l10n_pe_search_dni_ruc.field_res_partner__l10n_latam_identification_type_id
 #: model:ir.model.fields,field_description:l10n_pe_search_dni_ruc.field_res_users__l10n_latam_identification_type_id
 msgid "Identification Type"

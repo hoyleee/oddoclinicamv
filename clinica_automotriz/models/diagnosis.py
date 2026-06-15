@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+import requests
 
 class FleetVehicle(models.Model):
     _inherit = 'fleet.vehicle'
@@ -6,7 +7,76 @@ class FleetVehicle(models.Model):
     # El modelo nativo ya tiene: name, license_plate, model_id, brand_id, color, chassis_number, etc.
     # Si quieres, puedes agregar campos nuevos para tu taller aquí:
     tipo_motor = fields.Char(string="Tipo de Motor")
+    serie=fields.Char(string='Número de Serie')
     license_plate=fields.Char(string='Matricula', required=True)
+    model_id = fields.Many2one(
+        'fleet.vehicle.model',
+        string="Model",
+        required=False
+    )
+    def fetch_dni_from_jsonpe(self,token, placa):
+        try:
+            endpoint = "https://api.json.pe/api/placa"
+            headers = {
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            }
+            request_data = {
+                'placa': placa
+            }
+            response = requests.post(endpoint, json=request_data, headers=headers)
+
+
+            if response.status_code != 200:
+                return {'error': True, 'message': 'Error retrieving placa data'}
+
+            data = response.json().get('data', {})
+            return {
+                'message': 'ok',
+                'error': False,
+                'message': 'ok',
+                'placa': data.get('placa', ''),
+                'marca': data.get('marca', ''),
+                'modelo': data.get('modelo', ''),
+                'serie': data.get('serie', ''),
+                'color': data.get('color', ''),
+                'motor': data.get('motor', ''),
+                'vin': data.get('vin',''),
+                'anio': data.get('anio', ''),
+               
+            }
+
+        except Exception as e:
+            return {'error': True, 'message': str(e)}
+    def update_license_plate(self):
+        if self.company_id:
+           token = self.company_id.token
+           vehicle_data = self.fetch_dni_from_jsonpe(token, self.license_plate)
+           #self.brand_id = self.env['fleet.vehicle.model.brand'].search([('name', 'ilike', vehicle_data.get('marca', ''))], limit=1).id
+           #self.model_id = self.env['fleet.vehicle.model'].search([('name', 'ilike', vehicle_data.get('modelo', ''))], limit=1).id
+           model_name = (vehicle_data.get('modelo') or '').strip()
+           brand_name = (vehicle_data.get('marca') or '').strip()
+           brand = self.env['fleet.vehicle.model.brand'].search([('name', '=ilike', brand_name)], limit=1)
+           if not brand and brand_name:
+                brand = self.env['fleet.vehicle.model.brand'].create({
+                'name': brand_name,
+                })
+
+           model = self.env['fleet.vehicle.model'].search([('name', '=ilike', model_name)], limit=1)
+           model_year=vehicle_data.get('anio', '')
+           if not model:
+                model = self.env['fleet.vehicle.model'].create({
+                    'name': model_name,
+                    'brand_id': brand.id,
+                    'model_year': model_year,
+                })
+           self.model_id = model.id
+           self.license_plate = vehicle_data.get('placa', '')  
+           self.vin_sn = vehicle_data.get('vin', '')
+           self.color = vehicle_data.get('color', '')
+           self.model_year = model_year
+           self.tipo_motor = vehicle_data.get('motor', '')
+           self.serie = vehicle_data.get('serie', '')
 
 class AutomotiveDiagnosis(models.Model):
     _name = 'automotive.diagnosis'

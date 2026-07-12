@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="0">
+    <record id="uom.product_uom_unit" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_NIU" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_U" />
+    </record>
+    <record id="uom.product_uom_dozen" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_DZN" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_12U" />
+    </record>
+    <record id="uom.product_uom_day" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_DAY" />
+    </record>
+    <record id="uom.product_uom_hour" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_HUR" />
+    </record>
+    <record id="uom.product_uom_meter" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_MTR" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_M" />
+    </record>
+    <record id="uom.product_uom_millimeter" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_MMT" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_MM" />
+    </record>
+    <record id="uom.product_uom_km" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_KTM" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_KM" />
+    </record>
+    <record id="uom.product_uom_cm" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_CMT" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_CM" />
+    </record>
+    <record id="uom.product_uom_square_meter" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_MTK" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_M2" />
+    </record>
+    <record id="uom.product_uom_litre" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_LTR" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_L" />
+    </record>
+    <record id="uom.product_uom_cubic_meter" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_MTQ" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_M3" />
+    </record>
+    <record id="uom.product_uom_kgm" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_KGM" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_KG" />
+    </record>
+    <record id="uom.product_uom_gram" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_GRM" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_GR" />
+    </record>
+    <record id="uom.product_uom_ton" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_TNE" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_KG3" />
+    </record>
+    <record id="uom.product_uom_lb" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_LBR" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_LB" />
+    </record>
+    <record id="uom.product_uom_oz" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_ONZ" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_OZ" />
+    </record>
+    <record id="uom.product_uom_inch" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_INH" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_PUL" />
+    </record>
+    <record id="uom.product_uom_foot" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_FOT" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_PS" />
+    </record>
+    <record id="uom.product_uom_yard" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_YRD" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_YD" />
+    </record>
+    <record id="uom.product_uom_mile" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_M52" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_MLL" />
+    </record>
+    <record id="uom.product_uom_square_foot" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_FTK" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_PS2" />
+    </record>
+    <record id="uom.product_uom_floz" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_OZA" />
+    </record>
+    <record id="uom.product_uom_qt" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_QT" />
+    </record>
+    <record id="uom.product_uom_gal" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_GLL" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_GAL" />
+    </record>
+    <record id="uom.product_uom_cubic_inch" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_INQ" />
+    </record>
+    <record id="uom.product_uom_cubic_foot" model="uom.uom">
+        <field name="l10n_pe_edi_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat03_FTQ" />
+        <field name="l10n_pe_edi_dam_uom_code_id" ref="l10n_pe_edi_catalog.l10n_pe_edi_cat65_PS3" />
+    </record>
+</odoo>

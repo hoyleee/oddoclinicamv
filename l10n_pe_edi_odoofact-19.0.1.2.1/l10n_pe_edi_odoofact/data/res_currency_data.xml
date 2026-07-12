@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<record id="OPERU" model="res.currency">
+    <field name="name">OPE</field>
+    <field name="full_name">OPeru</field>
+    <field name="symbol">S/</field>
+    <field name="rounding">0.000001</field>
+    <field name="active" eval="False"/>
+    <field name="position">before</field>
+    <field name="currency_unit_label">Soles</field>
+    <field name="currency_subunit_label">Centimos</field>
+</record>
+</odoo>

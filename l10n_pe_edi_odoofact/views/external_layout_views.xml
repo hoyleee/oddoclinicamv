@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- STANDARD -->
+    <template id="l10n_pe_edi_remove_vat_standard"
+              inherit_id="web.external_layout_standard">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+
+
+    <!-- BOXED -->
+    <template id="l10n_pe_edi_remove_vat_boxed"
+              inherit_id="web.external_layout_boxed">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+
+
+    <!-- STRIPED -->
+    <template id="l10n_pe_edi_remove_vat_striped"
+              inherit_id="web.external_layout_striped">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+
+
+    <!-- BOLD -->
+    <template id="l10n_pe_edi_remove_vat_bold"
+              inherit_id="web.external_layout_bold">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+
+
+    <!-- FOLDER -->
+    <template id="l10n_pe_edi_remove_vat_folder"
+              inherit_id="web.external_layout_folder">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+
+
+    <!-- WAVE -->
+    <template id="l10n_pe_edi_remove_vat_wave"
+              inherit_id="web.external_layout_wave">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+
+
+    <!-- BUBBLE -->
+    <template id="l10n_pe_edi_remove_vat_bubble"
+              inherit_id="web.external_layout_bubble">
+
+        <xpath expr="//li[.//span[@t-esc='company.vat']]"
+               position="replace"/>
+
+        <xpath expr="//li[.//span[@t-esc='forced_vat']]"
+               position="replace"/>
+
+    </template>
+</odoo>

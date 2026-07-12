@@ -307,5 +307,6 @@ class Partner(models.Model):
         partners.update_document()
 
     def update_document(self):
+        self.ensure_one()
         self._doc_number_change()
         self._onchange_district_id()

@@ -24,7 +24,7 @@
                         class="oe_highlight" invisible="state == 'done'" />
                     <button name="action_draft" string="Cambiar a Borrador" type="object"
                         invisible="state == 'draft'" />
-                     <button name="generar_cotizacion" string="Generar cotización" type="object"
+                    <button name="generar_cotizacion" string="Generar cotización" type="object"
                         invisible="state == 'draft'" />
                     <button name="%(clinica_automotriz.action_report_automotive_diagnosis)d"
                         string="Generar Reporte"
@@ -56,17 +56,17 @@
                         <page string="Inspección de Sistemas" name="inspection">
                             <field name="line_ids">
                                 <list editable="bottom">
-                                    <field name="display_type"  column_invisible="1" />
+                                    <field name="display_type" column_invisible="1" />
                                     <field name="sequence" widget="handle" />
-                                    <field name="system_id"     />
+                                    <field name="system_id" />
 
-                                    <field name="status_id"  
+                                    <field name="status_id"
                                         options="{'color_field': 'color_widget'}" />
-                                     
+
                                     <field name="notes" placeholder="Detalles de la evaluación..." />
                                     <control>
                                         <create name="add_product_control" string="Añadir linea" />
-                                      <!--   <create name="add_note_control" string="Añadir seccion"
+                                        <!--   <create name="add_note_control" string="Añadir seccion"
                                             context="{'default_display_type': 'line_note'}" /> -->
                                     </control>
                                 </list>
@@ -178,15 +178,15 @@
         <field name="model">fleet.vehicle</field>
         <field name="arch" type="xml">
             <form string="Vehículo del Taller">
-            	<header>
+                <header>
 
-                    <button   string="Buscar Placa" type="object" name="update_license_plate" context="{'skip_validation':True}" />
+                    <button string="Buscar Placa" type="object" name="update_license_plate"
+                        context="{'skip_validation':True}" />
                 </header>
-               
+
                 <sheet>
-                    
-					 
-				 
+
+
                     <div class="oe_title">
                         <label for="license_plate" string="Placa / Matrícula" />
                         <h1>
@@ -195,7 +195,8 @@
                     </div>
                     <group>
                         <group string="Datos del Vehículo">
-                            <field name="model_id" string="Modelo"  required="False" options="{'no_create': False}" />
+                            <field name="model_id" string="Modelo" required="False"
+                                options="{'no_create': False}" />
                             <field name="brand_id" string="Marca" />
                             <field name="model_year" string="Año" />
                             <field name="color" />
@@ -204,7 +205,7 @@
                         <group string="Información Técnica">
                             <field name="vin_sn" string="Número de Chasis (VIN)" />
                             <field name="tipo_motor" string="Motor" />
-                            <field name="serie"   />
+                            <field name="serie" />
                         </group>
                     </group>
                 </sheet>
@@ -212,6 +213,6 @@
         </field>
 
     </record>
-
+      
 
 </odoo>

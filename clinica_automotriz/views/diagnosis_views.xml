@@ -18,7 +18,7 @@
         <field name="name">automotive.diagnosis.form</field>
         <field name="model">automotive.diagnosis</field>
         <field name="arch" type="xml">
-            <form string="Diagnóstico" edit="state == 'draft'" >
+            <form string="Diagnóstico" edit="state == 'draft'">
                 <header>
                     <button name="action_done" string="Finalizar Diagnóstico" type="object"
                         class="oe_highlight" invisible="state == 'done'" />
@@ -43,24 +43,24 @@
                         invisible="state == 'draft'" />
                     <field name="state" widget="statusbar" statusbar_visible="draft,done" />
                 </header>
-                <sheet  >
+                <sheet>
                     <div class="oe_title">
                         <h1>
                             <field name="name" />
                         </h1>
                     </div>
-                    <group >
+                    <group>
                         <group string="Información del Cliente">
-                            <field name="partner_id"  readonly="state != 'draft'"/>
-                            <field name="date"  readonly="state != 'draft'"/>
-                            <field name="mechanic_id"  readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'" />
+                            <field name="date" readonly="state != 'draft'" />
+                            <field name="mechanic_id" readonly="state != 'draft'" />
                         </group>
                         <group string="Datos del Vehículo">
                             <field readonly="state != 'draft'" name="vehicle_id"
                                 options="{'no_create': False, 'no_open': False}" />
-                            <field   name="license_plate" readonly="1" />
+                            <field name="license_plate" readonly="1" />
                             <field readonly="state != 'draft'" name="mileage" />
-                            <field   name="sale_order_id" readonly="1" />
+                            <field name="sale_order_id" readonly="1" />
                         </group>
                     </group>
                     <notebook>
@@ -143,7 +143,8 @@
         <field name="model">fleet.vehicle</field>
         <field name="arch" type="xml">
             <list string="Configurar Sistemas">
- <field name="driver_id" position="after"  />
+                <field name="driver_id" position="after" />
+                <field name="future_driver_id" position="after" />
                 <field name="license_plate" />
                 <field name="color" />
                 <field name="model_year" />
@@ -191,7 +192,7 @@
             <form string="Vehículo del Taller">
                 <header>
 
-                    <button string="Buscar Placa" type="object" name="update_license_plate"      
+                    <button string="Buscar Placa" type="object" name="update_license_plate"
                         context="{'skip_validation':True}" />
                 </header>
 
@@ -206,7 +207,7 @@
                     </div>
                     <group>
                         <group string="Datos del Vehículo">
-                           
+
                             <field name="model_id" string="Modelo" required="False"
                                 options="{'no_create': False}" />
                             <field name="brand_id" string="Marca" />

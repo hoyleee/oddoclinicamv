@@ -18,14 +18,24 @@
         <field name="name">automotive.diagnosis.form</field>
         <field name="model">automotive.diagnosis</field>
         <field name="arch" type="xml">
-            <form string="Diagnóstico">
+            <form string="Diagnóstico" edit="state == 'draft'" >
                 <header>
                     <button name="action_done" string="Finalizar Diagnóstico" type="object"
                         class="oe_highlight" invisible="state == 'done'" />
-                    <button name="action_draft" string="Cambiar a Borrador" type="object"
-                        invisible="state == 'draft'" />
-                    <button name="generar_cotizacion" string="Generar cotización" type="object"
-                        invisible="state == 'draft'" />
+                    <!-- <button name="action_draft" string="Cambiar a Borrador" type="object"
+                        invisible="state == 'draft'" /> -->
+                    <button name="generar_cotizacion"
+                        string="Generar cotización"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="state == 'draft' or sale_order_id" />
+
+                    <!-- Botón cuando YA existe la cotización -->
+                    <button name="generar_cotizacion"
+                        string="Ver cotización"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state == 'draft' or not sale_order_id" />
                     <button name="%(clinica_automotriz.action_report_automotive_diagnosis)d"
                         string="Generar Reporte"
                         type="action"
@@ -33,28 +43,29 @@
                         invisible="state == 'draft'" />
                     <field name="state" widget="statusbar" statusbar_visible="draft,done" />
                 </header>
-                <sheet>
+                <sheet  >
                     <div class="oe_title">
                         <h1>
                             <field name="name" />
                         </h1>
                     </div>
-                    <group>
+                    <group >
                         <group string="Información del Cliente">
-                            <field name="partner_id" />
-                            <field name="date" />
-                            <field name="mechanic_id" />
+                            <field name="partner_id"  readonly="state != 'draft'"/>
+                            <field name="date"  readonly="state != 'draft'"/>
+                            <field name="mechanic_id"  readonly="state != 'draft'"/>
                         </group>
                         <group string="Datos del Vehículo">
-                            <field name="vehicle_id"
+                            <field readonly="state != 'draft'" name="vehicle_id"
                                 options="{'no_create': False, 'no_open': False}" />
-                            <field name="license_plate" readonly="1" />
-                            <field name="mileage" />
+                            <field   name="license_plate" readonly="1" />
+                            <field readonly="state != 'draft'" name="mileage" />
+                            <field   name="sale_order_id" readonly="1" />
                         </group>
                     </group>
                     <notebook>
                         <page string="Inspección de Sistemas" name="inspection">
-                            <field name="line_ids">
+                            <field readonly="state != 'draft'" name="line_ids">
                                 <list editable="bottom">
                                     <field name="display_type" column_invisible="1" />
                                     <field name="sequence" widget="handle" />
@@ -180,7 +191,7 @@
             <form string="Vehículo del Taller">
                 <header>
 
-                    <button string="Buscar Placa" type="object" name="update_license_plate"
+                    <button string="Buscar Placa" type="object" name="update_license_plate"      
                         context="{'skip_validation':True}" />
                 </header>
 
@@ -213,6 +224,6 @@
         </field>
 
     </record>
-      
+
 
 </odoo>

@@ -1,5 +1,22 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 import requests
+
+class SaleOrder(models.Model):
+    _inherit = 'sale.order'
+
+    diagnosis_id = fields.Many2one(
+        'automotive.diagnosis',
+        string='Diagnóstico',
+        copy=False,
+        ondelete='set null',
+    )
+
+    @api.constrains('diagnosis_id')
+    def _check_diagnosis_link(self):
+        for rec in self:
+            if rec.diagnosis_id and rec.diagnosis_id.sale_order_id and rec.diagnosis_id.sale_order_id != rec:
+                raise UserError('Este diagnóstico ya está vinculado a otra cotización.')
 
 class FleetVehicle(models.Model):
     _inherit = 'fleet.vehicle'
@@ -14,7 +31,7 @@ class FleetVehicle(models.Model):
         string="Model",
         required=False
     )
-    def fetch_dni_from_jsonpe(self,token, placa):
+    def fetch_vehicle_from_jsonpe(self,token, placa):
         try:
             endpoint = "https://api.json.pe/api/placa"
             headers = {
@@ -51,7 +68,7 @@ class FleetVehicle(models.Model):
     def update_license_plate(self):
         if self.company_id:
            token = self.company_id.token
-           vehicle_data = self.fetch_dni_from_jsonpe(token, self.license_plate)
+           vehicle_data = self.fetch_vehicle_from_jsonpe(token, self.license_plate)
            #self.brand_id = self.env['fleet.vehicle.model.brand'].search([('name', 'ilike', vehicle_data.get('marca', ''))], limit=1).id
            #self.model_id = self.env['fleet.vehicle.model'].search([('name', 'ilike', vehicle_data.get('modelo', ''))], limit=1).id
            model_name = (vehicle_data.get('modelo') or '').strip()
@@ -96,6 +113,13 @@ class AutomotiveDiagnosis(models.Model):
     
     line_ids = fields.One2many('automotive.diagnosis.line', 'diagnosis_id', string='Puntos Evaluados')
     conclusion = fields.Text(string='Conclusión General')
+    sale_order_id = fields.Many2one(
+        'sale.order',
+        string='Cotización',
+        copy=False,
+        ondelete='set null',
+        readonly=True,
+    )
     state = fields.Selection([
         ('draft', 'Borrador'),
         ('done', 'Finalizado')
@@ -107,11 +131,29 @@ class AutomotiveDiagnosis(models.Model):
             if vals.get('name', 'Nuevo') == 'Nuevo':
                 vals['name'] = self.env['ir.sequence'].next_by_code('automotive.diagnosis') or 'DIAG-%s' % fields.Date.today()
         return super().create(vals_list)
+
+    @api.constrains('sale_order_id')
+    def _check_sale_order_link(self):
+        for rec in self:
+            if rec.sale_order_id and rec.sale_order_id.diagnosis_id and rec.sale_order_id.diagnosis_id != rec:
+                raise UserError('Esta cotización ya está vinculada a otro diagnóstico.')
+
     def action_draft(self):
         for rec in self:
             rec.state = 'draft'
     def generar_cotizacion(self):
         self.ensure_one()
+
+        if self.sale_order_id:
+            return {
+                'type': 'ir.actions.act_window',
+                'name': 'Cotización de Venta',
+                'res_model': 'sale.order',
+                'res_id': self.sale_order_id.id,
+                'view_mode': 'form',
+                'target': 'current',
+            }
+
         order_lines = []
         for line in self.line_ids:
             name_parts = []
@@ -123,18 +165,26 @@ class AutomotiveDiagnosis(models.Model):
                 name_parts.append(line.notes)
             order_lines.append((0, 0, {
                 'name': " - ".join(name_parts) or 'Servicio de diagnóstico',
-                'display_type':'line_section'
+                'display_type': 'line_section',
             }))
-        if(self.conclusion):
+        if self.conclusion:
             order_lines.append((0, 0, {
-                'name': "Conclusión: " + self.conclusion,
-                'display_type':'line_note'
+                'name': 'Conclusión: ' + self.conclusion,
+                'display_type': 'line_note',
             }))
+
         sale_order = self.env['sale.order'].create({
-                'partner_id': self.partner_id.id,
-                'origin': self.name,       
-                'order_line': order_lines,         
-            })
+            'partner_id': self.partner_id.id,
+            'origin': self.name,
+            'order_line': order_lines,
+        })
+
+        if sale_order.diagnosis_id and sale_order.diagnosis_id != self:
+            raise UserError('Esta cotización ya está vinculada a otro diagnóstico.')
+
+        sale_order.write({'diagnosis_id': self.id})
+        self.write({'sale_order_id': sale_order.id})
+
         return {
             'type': 'ir.actions.act_window',
             'name': 'Cotización de Venta',

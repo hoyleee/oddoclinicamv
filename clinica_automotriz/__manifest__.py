@@ -3,7 +3,7 @@
     'version': '1.1',
     'category': 'Clinica Mv/diagnosticos',
     'summary': 'Gestión de reportes de diagnóstico vehicular ',
-    'depends': ['base', 'mail', 'fleet'],
+    'depends': ['base', 'mail', 'fleet','sale'],
     'data': [
         'security/security_groups.xml',
         'security/ir.model.access.csv',  # <-- Obligatorio primero en Odoo 19

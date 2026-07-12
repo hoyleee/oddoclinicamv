@@ -143,8 +143,7 @@
         <field name="model">fleet.vehicle</field>
         <field name="arch" type="xml">
             <list string="Configurar Sistemas">
-                <field name="driver_id" position="after" />
-                <field name="future_driver_id" position="after" />
+                
                 <field name="license_plate" />
                 <field name="color" />
                 <field name="model_year" />

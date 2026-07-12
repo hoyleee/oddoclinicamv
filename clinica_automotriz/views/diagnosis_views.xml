@@ -206,7 +206,7 @@
                     </div>
                     <group>
                         <group string="Datos del Vehículo">
-                            <field name="driver_id" position="after" invisible="True" />
+                            <field name="driver_id" position="after"  />
                             <field name="model_id" string="Modelo" required="False"
                                 options="{'no_create': False}" />
                             <field name="brand_id" string="Marca" />
